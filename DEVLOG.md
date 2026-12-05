@@ -114,3 +114,13 @@ Click a notification from App X. The app comes forward and typing works. Click a
   - `held=0ms` on some clicks: a trackpad tap sends down and up almost together, which is harmless.
   - Not exercised yet: the first-click case (another app in front → `watch`), Options, and a collapsed stack.
 - Ant confirmed: typing feels instant, and the first-click case (another app in front) works normally with no interference. **Phase 3 done.**
+
+### 2026-12-05 — Free distribution + stable signing
+- Decision: ship free on GitHub (MIT), no paid Developer Program for now. Without notarization, users get a one-time Gatekeeper block and use System Settings → Privacy & Security → **Open Anyway**. Right-click → Open no longer bypasses it on recent macOS.
+- Published https://github.com/Ant1-dev/FocusFix. The probe logs (which contain notification text) and build output are gitignored.
+- Created a self-signed code-signing identity, **"FocusFix Signing"**:
+  - RSA 3072, codeSigning EKU, valid until 2036.
+  - Imported into the login keychain and trusted for code signing.
+  - Backup at `signing/FocusFix-Signing.p12` (gitignored). The `.p12` password is stored in the login keychain as "FocusFix signing backup password".
+- Why it matters: TCC keys the Accessibility grant to the code signature's designated requirement. Ad-hoc → `cdhash`, which changes every build. Now → `identifier "com.focusfix.FocusFix" and certificate root = H"883a72…"`, which is stable across rebuilds *and across released updates*.
+- Project wiring: `Config/Signing.xcconfig` (committed) defaults to ad-hoc and `#include?`s the gitignored `Config/Signing.local.xcconfig`, which selects "FocusFix Signing". Clones without the cert still build. Verified both ways.

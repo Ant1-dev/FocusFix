@@ -1,0 +1,10 @@
+// Code signing.
+//
+// Default: ad-hoc ("-"), so anyone can clone and build without a certificate.
+// The maintainer's machine adds Config/Signing.local.xcconfig (gitignored), which sets
+// CODE_SIGN_IDENTITY to the stable "FocusFix Signing" certificate. A stable identity
+// keeps the Accessibility permission valid across rebuilds and updates.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+#include? "Signing.local.xcconfig"

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
+		F0C05F1E000000000000A010 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Signing.xcconfig; sourceTree = "<group>"; };
 		F0C05F1E000000000000A001 /* FocusFix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FocusFix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -33,6 +34,7 @@
 			isa = PBXGroup;
 			children = (
 				F0C05F1E000000000000A002 /* FocusFix */,
+				F0C05F1E000000000000A010 /* Signing.xcconfig */,
 				F0C05F1E000000000000A005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -162,9 +164,8 @@
 		};
 		F0C05F1E000000000000A00E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F0C05F1E000000000000A010 /* Signing.xcconfig */;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = NO;
@@ -188,9 +189,8 @@
 		};
 		F0C05F1E000000000000A00F /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F0C05F1E000000000000A010 /* Signing.xcconfig */;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = NO;
