@@ -1,0 +1,18 @@
+# Build output
+build/
+DerivedData/
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+
+# Phase 0 probe: compiled binary and local run logs (they contain notification text)
+Phase0-Probe/probe
+Phase0-Probe/*.txt
+
+# Signing material — never commit
+*.p12
+*.cer
+*.certSigningRequest
+
+.DS_Store
