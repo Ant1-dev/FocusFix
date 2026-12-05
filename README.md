@@ -2,7 +2,7 @@
 
 A tiny macOS menu bar app that fixes a long-standing macOS bug: **after you click a notification, your typing goes nowhere.**
 
-> Status: early development. It works on the author's machine (macOS 27). There's no prebuilt release yet, so build it from source (below).
+> Status: early release (v0.1.0). Tested on macOS 27; requires macOS 14 or later. **[Download the latest release](https://github.com/Ant1-dev/FocusFix/releases/latest)**
 
 ## The bug
 
@@ -32,6 +32,23 @@ Normally, the target app *activating* takes focus back from Notification Center.
    - Takes about 0.1s after you release the mouse.
    - No synthetic clicks, nothing visible.
 4. **Stays out of the way** when a notification opens a *different* app. macOS handles that case correctly. FocusFix only steps in if Notification Center still has focus about 0.4s later.
+
+## Install
+
+1. Download **FocusFix-x.y.z.dmg** from [Releases](https://github.com/Ant1-dev/FocusFix/releases/latest). Open it and drag **FocusFix** into **Applications**.
+2. Open FocusFix from Applications. macOS will block it the first time: *"Apple could not verify FocusFix is free of malware…"*. Click **Done**.
+3. Go to **System Settings → Privacy & Security**, scroll down to the FocusFix message, click **Open Anyway**, and confirm.
+4. FocusFix's setup window opens. Follow it to turn on **Accessibility** access.
+
+You only need to do this once. The menu bar shows a keyboard icon when FocusFix is running.
+
+**Why the warning?** FocusFix is free and isn't notarized by Apple, which needs a paid developer membership. It's open source, so you can read every line or build it yourself (below). Terminal users can skip steps 2–3 with:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/FocusFix.app
+```
+
+Updates are signed with the same certificate, so the Accessibility permission carries over.
 
 ## Settings
 
@@ -67,7 +84,7 @@ It doesn't need Input Monitoring and never reads what you type. It isn't sandbox
 - [x] Notification click detection
 - [x] Focus restore
 - [x] Settings: timing, per-app exclusions, launch at login, icon
-- [ ] Signed release download
+- [x] Signed release download
 
 ## License
 

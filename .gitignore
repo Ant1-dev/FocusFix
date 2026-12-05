@@ -20,3 +20,6 @@ Phase0-Probe/*.txt
 # Maintainer signing identity backup and local signing override
 signing/
 Config/Signing.local.xcconfig
+
+# Release artifacts (uploaded to GitHub Releases, not committed)
+dist/
