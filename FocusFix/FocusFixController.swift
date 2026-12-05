@@ -21,14 +21,15 @@ final class FocusFixController {
 
     @ObservationIgnored private let permissions: PermissionManager
     @ObservationIgnored private var monitor: EventMonitor!
-    @ObservationIgnored private let fixer = FocusFixer()
+    @ObservationIgnored private let fixer: FocusFixer
     @ObservationIgnored private var pending: (click: NotificationClick, decision: FocusDecision, downAt: Date)?
 
     private static let enabledKey = "enabled"
     @ObservationIgnored private let logger = Logger(subsystem: "com.focusfix.FocusFix", category: "detection")
 
-    init(permissions: PermissionManager) {
+    init(permissions: PermissionManager, settings: AppSettings) {
         self.permissions = permissions
+        self.fixer = FocusFixer(settings: settings)
         self.isEnabled = UserDefaults.standard.object(forKey: Self.enabledKey) as? Bool ?? true
         self.monitor = EventMonitor { [weak self] event in self?.handle(event) }
         fixer.onOutcome = { [weak self] outcome in self?.lastOutcome = outcome }

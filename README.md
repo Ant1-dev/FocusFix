@@ -33,6 +33,14 @@ Normally, the target app *activating* takes focus back from Notification Center.
    - No synthetic clicks, nothing visible.
 4. **Stays out of the way** when a notification opens a *different* app. macOS handles that case correctly. FocusFix only steps in if Notification Center still has focus about 0.4s later.
 
+## Settings
+
+Open from the menu bar icon → **Settings…** (⌘,):
+
+- **Launch at login**
+- **Excluded apps:** FocusFix never moves focus to these
+- **Timing:** how soon FocusFix steps in after a click (default 50ms), and how long it waits when a notification opens a different app (default 400ms)
+
 ## Build from source
 
 Requires macOS 14+ and Xcode.
@@ -58,7 +66,7 @@ It doesn't need Input Monitoring and never reads what you type. It isn't sandbox
 - [x] Menu bar app + permission setup
 - [x] Notification click detection
 - [x] Focus restore
-- [ ] Settings: timing, per-app exclusions, launch at login, icon
+- [x] Settings: timing, per-app exclusions, launch at login, icon
 - [ ] Signed release download
 
 ## License

@@ -9,7 +9,8 @@ struct FocusFixApp: App {
         MenuBarExtra {
             MenuContent(permissions: appDelegate.permissions,
                         controller: appDelegate.controller,
-                        onboarding: appDelegate.onboarding)
+                        onboarding: appDelegate.onboarding,
+                        settingsWindow: appDelegate.settingsWindow)
         } label: {
             MenuBarIcon(permissions: appDelegate.permissions, controller: appDelegate.controller)
         }
@@ -19,12 +20,15 @@ struct FocusFixApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let permissions = PermissionManager()
+    let settings = AppSettings()
     let controller: FocusFixController
     let onboarding: OnboardingController
+    let settingsWindow: SettingsWindowController
 
     override init() {
-        controller = FocusFixController(permissions: permissions)
+        controller = FocusFixController(permissions: permissions, settings: settings)
         onboarding = OnboardingController(permissions: permissions)
+        settingsWindow = SettingsWindowController(settings: settings, controller: controller)
         super.init()
     }
 
@@ -58,6 +62,7 @@ struct MenuContent: View {
     let permissions: PermissionManager
     @Bindable var controller: FocusFixController
     let onboarding: OnboardingController
+    let settingsWindow: SettingsWindowController
 
     var body: some View {
         if permissions.isTrusted {
@@ -76,6 +81,8 @@ struct MenuContent: View {
         }
 
         Divider()
+        Button("Settings…") { settingsWindow.show() }
+            .keyboardShortcut(",")
         Button("Quit FocusFix") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }

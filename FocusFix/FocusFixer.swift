@@ -11,14 +11,16 @@ import os
 /// so it takes focus back. No synthetic clicks, nothing visible. (Proven in the Phase 0 probe.)
 @MainActor
 final class FocusFixer {
+    /// User-tunable delays and exclusions.
+    private let settings: AppSettings
     /// Wait after mouse up before acting, so Notification Center has handled the click.
-    var restoreDelay: TimeInterval = 0.05
+    private var restoreDelay: TimeInterval { settings.restoreDelayMs / 1000 }
+    /// For clicks that open another app: how long to let macOS switch on its own.
+    private var watchDelay: TimeInterval { settings.watchDelayMs / 1000 }
     /// Time between activating FocusFix and re-activating the target.
     var bounceGap: TimeInterval = 0.02
     /// How long after a bounce to check whether it stuck.
     var verifyDelay: TimeInterval = 0.08
-    /// For clicks that open another app: how long to let macOS switch on its own.
-    var watchDelay: TimeInterval = 0.4
     var maxAttempts = 3
 
     /// Reports a one-line outcome for the menu.
@@ -28,6 +30,10 @@ final class FocusFixer {
     /// Bumped on every new notification click so older, still-pending work stands down.
     private var generation = 0
     private var mouseUpAt = Date()
+
+    init(settings: AppSettings) {
+        self.settings = settings
+    }
 
     func handle(_ decision: FocusDecision) {
         generation += 1
@@ -57,6 +63,10 @@ final class FocusFixer {
 
     private func restore(_ app: NSRunningApplication, attempt: Int, gen: Int) {
         guard gen == generation else { return } // a newer click took over
+        if attempt == 1, settings.isExcluded(app) {
+            report("skipped: \(app.localizedName ?? "?") is excluded", level: .info)
+            return
+        }
         if attempt == 1, Self.focusedPid() == app.processIdentifier {
             report("focus was already on \(app.localizedName ?? "?")", level: .info)
             return
